@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusPrint | Printing Request Portal</title>
+  <link rel="stylesheet" href="G5projectcss.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-icon">CP</span>
+        <div>
+          <strong>CampusPrint</strong>
+          <small>Student Print Portal</small>
+        </div>
+      </div>
+      <nav>
+        <a class="nav-item active" href="#dashboard"><span>▦</span> Dashboard</a>
+        <a class="nav-item" href="#requests"><span>▤</span> My Requests</a>
+        <a class="nav-item" href="#new-request"><span>＋</span> New Request</a>
+      </nav>
+      <div class="sidebar-note">
+        <span class="note-icon">✦</span><strong>Quick tip</strong><p>Check your request status here. Collect your print job after it is marked ready.</p>
+      </div>
+      <div class="sidebar-footer">
+        <span class="avatar">S</span><div><strong>Student Portal</strong><small>Campus user</small></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow">CAMPUS SERVICES / PRINTING</p><h1>Printing Request Portal</h1><p class="subtitle">Submit, track, and manage your campus printing requests.</p></div>
+        <button class="primary" id="newRequestBtn">＋ New print request</button>
+      </header>
+
+      <section id="dashboard" class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span>Total requests</span><span class="stat-icon blue">▤</span></div><strong id="totalStat">0</strong><small>All your print jobs</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Pending</span><span class="stat-icon amber">◷</span></div><strong id="pendingStat">0</strong><small>Awaiting processing</small></article>
+        <article class="stat-card"><div class="stat-top"><span>In progress</span><span class="stat-icon violet">↻</span></div><strong id="progressStat">0</strong><small>Currently being printed</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Ready for pickup</span><span class="stat-icon green">✓</span></div><strong id="readyStat">0</strong><small>Visit the print desk</small></article>
+      </section>
+
+      <section class="content-card" id="requests">
+        <div class="section-head"><div><h2>Print requests</h2><p>View and update your submitted requests.</p></div><span class="count-pill" id="requestCount">0 requests</span></div>
+        <div class="toolbar">
+          <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search by title or request ID"></div>
+          <select id="statusFilter" aria-label="Filter by status"><option value="all">All statuses</option><option>Pending</option><option>In Progress</option><option>Ready</option><option>Completed</option></select>
+          <select id="typeFilter" aria-label="Filter by print type"><option value="all">All print types</option><option>Black & White</option><option>Color</option></select>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>REQUEST</th><th>PRINT DETAILS</th><th>SUBMITTED</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="requestTable"></tbody></table></div>
+        <div class="empty-state" id="emptyState"><div class="empty-icon">▤</div><strong>No requests found</strong><p>Submit a print request to see it listed here.</p><button class="primary small" id="emptyNewBtn">Create request</button></div>
+      </section>
+      <footer>CampusPrint · Student printing service <span>Demo project · Data saved in this browser</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><div><p class="eyebrow">PRINT DESK</p><h2 id="modalTitle">New print request</h2></div><button class="close-btn" id="closeModal" aria-label="Close">×</button></div>
+      <form id="requestForm">
+        <label>Document title<input name="title" maxlength="60" required placeholder="e.g. Assignment - Unit 2"></label>
+        <div class="form-row"><label>Print type<select name="printType"><option>Black & White</option><option>Color</option></select></label><label>Paper size<select name="paper"><option>A4</option><option>A3</option><option>Letter</option></select></label></div>
+        <div class="form-row"><label>Number of pages<input name="pages" type="number" min="1" max="500" required value="1"></label><label>Copies<input name="copies" type="number" min="1" max="50" required value="1"></label></div>
+        <label>Print sides<select name="sides"><option>Single-sided</option><option>Double-sided</option></select></label>
+        <label>Notes (optional)<textarea name="notes" rows="3" maxlength="240" placeholder="Any special instructions…"></textarea></label>
+        <div class="form-error" id="formError"></div>
+        <div class="modal-actions"><button type="button" class="secondary" id="cancelModal">Cancel</button><button class="primary" type="submit">Submit request</button></div>
+      </form>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="G5projectjs.js"></script>
+</body>
+</html>
